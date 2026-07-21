@@ -1,0 +1,72 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+<div class="jumbotron">
+	<div class="container">
+		<h1>统计概览</h1>
+	</div>
+</div>
+<div class="container stats-page">
+	<div class="row align-items-start">
+		<div class="col-md-4 text-right stats-side">
+			{% if get_config('user_mode') == 'teams' %}
+			<h5><b>{{ team_count }}</b> 支队伍已注册</h5>
+			{% else %}
+			<h5><b>{{ team_count }}</b> 名用户已注册</h5>
+			{% endif %}
+			<h5><b>{{ ip_count }}</b> 个独立 IP</h5>
+			<hr>
+			<h5><b>{{ challenge_count }}</b> 道题目</h5>
+			{% if most_solved %}
+				<h5><b>{{ most_solved }}</b> 解题最多<br>（{{ solve_data[most_solved] }} 次）</h5>
+			{% endif %}
+			{% if least_solved %}
+			<h5><b>{{ least_solved }}</b> 解题最少<br>（{{ solve_data[least_solved] }} 次）</h5>
+			{% endif %}
+		</div>
+		<div class="col-md-8">
+			<div id="solves-graph" class="stat-chart">
+				<div class="text-center">
+					<i class="fas fa-circle-notch fa-spin fa-3x fa-fw spinner"></i>
+				</div>
+			</div>
+		</div>
+	</div>
+	<hr>
+	<div class="row">
+		<div class="col-md-12">
+			<div id="solve-percentages-graph" class="stat-chart">
+				<div class="text-center">
+					<i class="fas fa-circle-notch fa-spin fa-3x fa-fw spinner"></i>
+				</div>
+			</div>
+		</div>
+	</div>
+	<hr>
+	<div class="row">
+		<div class="col-md-6">
+			<div id="keys-pie-graph" class="stat-chart">
+				<div class="text-center">
+					<i class="fas fa-circle-notch fa-spin fa-3x fa-fw spinner"></i>
+				</div>
+			</div>
+			<div class="text-center stats-side">
+				<h5><b>{{ solve_count }}</b> 次正确提交</h5>
+				<h5><b>{{ wrong_count }}</b> 次错误提交</h5>
+			</div>
+		</div>
+		<div class="col-md-6">
+			<div id="categories-pie-graph" class="stat-chart">
+				<div class="text-center">
+					<i class="fas fa-circle-notch fa-spin fa-3x fa-fw spinner"></i>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('views.themes', theme='core', path='js/vendor/plotly.min.js') }}"></script>
+<script src="{{ url_for('views.themes', theme='admin', path='js/statistics/graphs.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+<div class="jumbotron">
+  <div class="container">
+    <h1>题目题解 / Writeups</h1>
+    <p class="mb-0 text-muted">仅管理员可见 · 勿分享给选手</p>
+  </div>
+</div>
+<div class="container mb-5">
+  <div class="row">
+    <div class="col-md-3">
+      <ul class="nav nav-pills flex-column">
+        <li class="nav-item">
+          <a class="nav-link rounded-0" href="{{ request.script_root }}/plugins/ctfd-owl/admin/settings">Owl 配置</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link rounded-0" href="{{ request.script_root }}/plugins/ctfd-owl/admin/containers">Containers</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link rounded-0 active" href="{{ request.script_root }}/plugins/ctfd-owl/admin/writeups">题目题解</a>
+        </li>
+      </ul>
+      <div class="card mt-3">
+        <div class="card-body small text-muted">
+          源文件：<code>/opt/H1ve/writeups/WRITEUPS.md</code><br>
+          更新后刷新本页即可。
+        </div>
+      </div>
+    </div>
+    <div class="col-md-9">
+      <div class="card">
+        <div class="card-body writeup-body">
+          {% if content %}
+            {{ content | safe }}
+          {% else %}
+            <div class="alert alert-warning">未找到题解文件。请放置 <code>/opt/H1ve/writeups/WRITEUPS.md</code></div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<style>
+.writeup-body h1{font-size:1.6rem;margin-top:1.2rem;border-bottom:1px solid #eee;padding-bottom:.35rem}
+.writeup-body h2{font-size:1.25rem;margin-top:1.5rem;color:#1a365d}
+.writeup-body h3{font-size:1.05rem;margin-top:1rem}
+.writeup-body pre{background:#0f172a;color:#e2e8f0;padding:12px 14px;border-radius:8px;overflow:auto;font-size:13px}
+.writeup-body code{background:#f1f5f9;padding:1px 5px;border-radius:4px;font-size:90%}
+.writeup-body pre code{background:transparent;padding:0;color:inherit}
+.writeup-body table{width:100%;border-collapse:collapse;margin:12px 0}
+.writeup-body th,.writeup-body td{border:1px solid #e2e8f0;padding:8px 10px;text-align:left}
+.writeup-body th{background:#f8fafc}
+.writeup-body blockquote{border-left:4px solid #3b82f6;margin:12px 0;padding:6px 14px;background:#eff6ff;color:#1e3a5f}
+.writeup-body hr{margin:1.5rem 0}
+</style>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block stylesheets %}
+	<link rel="stylesheet" href="{{ url_for('views.themes', path='css/challenge-board.css') }}">
+	<link rel="stylesheet" href="{{ url_for('views.themes', path='css/theory/quiz.css') }}?v=42">
+{% endblock %}
+
+{% block content %}
+<div class="section section-standard" id="theory-section">
+	<div class="section-inner">
+		<div class="section-header" data-100p-top="transform[swing]:translateY(-25px);opacity[swing]:0" data-75p-top="transform[swing]:translateY(0);opacity[swing]:1">
+			<h3 id="theory-page-title">理论题</h3>
+			<div class="divider">//</div>
+		</div>
+
+		<div class="container" id="theory-pick">
+			<div id="theory-board" class="challenges-board-like">
+				<div class="text-center">
+					<i class="fas fa-circle-notch fa-spin fa-3x fa-fw spinner"></i>
+				</div>
+			</div>
+		</div>
+
+		<div class="container" id="theory-quiz-panel">
+			<div class="tq-bar">
+				<button type="button" class="btn btn-dark" id="tq-back">← 返回分类</button>
+				<button type="button" class="btn btn-dark" id="tq-check">交卷判分</button>
+				<button type="button" class="btn btn-dark" id="tq-reset">重置</button>
+				<span class="tq-stat">分类 <b id="tq-cat">—</b></span>
+				<span class="tq-stat">已答 <b id="tq-ans">0</b></span>
+				<span class="tq-stat">解对 <b id="tq-ok">—</b></span>
+				<span class="tq-stat">正确率 <b id="tq-rate">—</b></span>
+			</div>
+			<div id="tq-list"></div>
+		</div>
+	</div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+	<script src="{{ url_for('views.themes', path='js/theory/quiz.js') }}?v=42"></script>
+	<script>
+		TheoryQuiz.init({
+			dataUrl: "{{ url_for('views.themes', path='data/theory-mcq.json') }}?v=42"
+		});
+	</script>
+	<script src="{{ url_for('views.themes', path='js/style.js') }}"></script>
+{% endblock %}

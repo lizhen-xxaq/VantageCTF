@@ -1,0 +1,38 @@
+FROM python:3.7-alpine
+
+RUN sed -i 's/dl-cdn.alpinelinux.org/mirrors.aliyun.com/g' /etc/apk/repositories
+
+RUN apk update \
+ && apk add --no-cache \
+      python3-dev linux-headers libffi-dev gcc make musl-dev \
+      mysql-client git openssl-dev bash curl \
+ && rm -rf /var/cache/apk/* /root/.cache
+
+WORKDIR /opt/H1ve
+COPY requirements.txt /opt/H1ve/requirements.txt
+
+# Install with pins compatible with CTFd/H1ve era stack
+RUN pip install --no-cache-dir -i https://pypi.tuna.tsinghua.edu.cn/simple \
+      "greenlet==0.4.15" \
+      "gevent==1.4.0" \
+      "Jinja2==2.11.3" "MarkupSafe==1.1.1" "click==7.1.2" \
+      "itsdangerous==1.1.0" "Werkzeug==0.15.3" \
+ && pip install --no-cache-dir -i https://pypi.tuna.tsinghua.edu.cn/simple \
+      -r /opt/H1ve/requirements.txt \
+ && pip install --no-cache-dir -i https://pypi.tuna.tsinghua.edu.cn/simple \
+      --force-reinstall "greenlet==0.4.15" "gevent==1.4.0" \
+      "Jinja2==2.11.3" "MarkupSafe==1.1.1" "click==7.1.2"
+
+COPY . /opt/H1ve
+RUN for d in CTFd/plugins/*; do \
+      if [ -f "$d/requirements.txt" ]; then \
+        pip install --no-cache-dir -i https://pypi.tuna.tsinghua.edu.cn/simple -r "$d/requirements.txt" || true; \
+      fi; \
+    done \
+ && chmod +x /opt/H1ve/docker-entrypoint.sh \
+ && sed -i 's/\r$//' /opt/H1ve/docker-entrypoint.sh /opt/H1ve/manage.py || true \
+ && sed -i '1s|.*|#!/bin/bash|' /opt/H1ve/docker-entrypoint.sh || true
+
+EXPOSE 4000
+WORKDIR /opt/H1ve
+ENTRYPOINT ["/bin/bash", "/opt/H1ve/docker-entrypoint.sh"]

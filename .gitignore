@@ -1,0 +1,25 @@
+# Runtime data & secrets
+.data/
+.ctfd_secret_key
+CTFd/uploads/
+CTFd/logs/
+backups/
+
+# Vendored binaries (install docker-compose yourself)
+bin/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.pytest_cache/
+
+# Editor / OS
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# runtime generated
+CTFd/themes/H1ve-theme/static/live-data.json

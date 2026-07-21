@@ -1,0 +1,228 @@
+{% extends "base.html" %}
+
+{% block stylesheets %}
+<style>
+/* 矩阵积分榜 · 简单易读 */
+.matrix-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 8px 0 24px;
+  border: 1px solid var(--line, #e6e8ec);
+  border-radius: 10px;
+  background: var(--card, #fff);
+}
+html[data-theme="dark"] .matrix-wrap {
+  background: var(--card, #11161f);
+  border-color: var(--line, #222a38);
+}
+
+#scoreboard.table {
+  margin: 0;
+  font-size: 14px;
+  border-collapse: collapse;
+  min-width: 100%;
+  background: transparent !important;
+}
+
+#scoreboard thead th {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--t1, #1d2330) !important;
+  background: var(--card2, #f8f9fb) !important;
+  border-bottom: 1px solid var(--line, #e6e8ec) !important;
+  vertical-align: middle !important;
+  padding: 12px 10px !important;
+  white-space: nowrap;
+  text-align: center;
+}
+html[data-theme="dark"] #scoreboard thead th {
+  background: var(--card2, #141a25) !important;
+  border-bottom-color: var(--line, #222a38) !important;
+  color: var(--t1, #eef3fb) !important;
+}
+
+#scoreboard th.meta {
+  min-width: 64px;
+  text-align: left !important;
+  padding-left: 14px !important;
+}
+#scoreboard th.meta.rank { min-width: 52px; text-align: center !important; padding-left: 10px !important; }
+#scoreboard th.meta.score-col { min-width: 56px; text-align: center !important; }
+
+/* 题目列：横向两行（名 + 分值），不斜不竖 */
+#scoreboard th.chal {
+  min-width: 52px !important;
+  max-width: 72px !important;
+  width: 60px !important;
+  height: auto !important;
+  padding: 10px 6px 12px !important;
+  vertical-align: bottom !important;
+  text-align: center !important;
+}
+#scoreboard th.chal .chal-cat {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: var(--t2, #5b6573);
+  line-height: 1.2;
+  white-space: nowrap;
+  margin: 0 0 6px 0;
+  writing-mode: horizontal-tb !important;
+  transform: none !important;
+  position: static !important;
+  width: auto !important;
+  max-width: none !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+#scoreboard th.chal .chal-pts {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--t2, #5b6573);
+  background: rgba(0,0,0,0.04);
+  border-radius: 999px;
+}
+html[data-theme="dark"] #scoreboard th.chal .chal-title { color: var(--t1, #eef3fb); }
+html[data-theme="dark"] #scoreboard th.chal .chal-pts {
+  color: var(--t2, #8b97ab);
+  background: rgba(255,255,255,0.06);
+}
+
+#scoreboard tbody td {
+  padding: 12px 10px !important;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--t1, #1d2330) !important;
+  border-bottom: 1px solid var(--line, #e6e8ec) !important;
+  vertical-align: middle !important;
+  text-align: center;
+  background: transparent !important;
+}
+html[data-theme="dark"] #scoreboard tbody td {
+  color: var(--t1, #eef3fb) !important;
+  border-bottom-color: var(--line, #222a38) !important;
+}
+#scoreboard tbody td.team-name {
+  text-align: left !important;
+  font-weight: 600;
+  padding-left: 14px !important;
+  min-width: 100px;
+}
+#scoreboard tbody td.aff {
+  text-align: left !important;
+  color: var(--t2, #5b6573) !important;
+  font-weight: 500;
+  font-size: 13px;
+}
+#scoreboard tbody td.pts {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+#scoreboard tbody td.mark {
+  font-size: 16px;
+  color: #2bbc8a !important;
+  font-weight: 700;
+}
+
+#scoreboard.table-striped tbody tr:nth-of-type(odd) td {
+  background: rgba(0,0,0,0.02) !important;
+}
+html[data-theme="dark"] #scoreboard.table-striped tbody tr:nth-of-type(odd) td {
+  background: rgba(255,255,255,0.03) !important;
+}
+#scoreboard tbody tr:hover td {
+  background: rgba(91, 156, 255, 0.08) !important;
+}
+
+.section-header h3 {
+  font-size: 1.75rem !important;
+  letter-spacing: 2px !important;
+  color: var(--t1) !important;
+}
+
+.matrix-tip {
+  text-align: center;
+  font-size: 13px;
+  color: var(--t2, #5b6573);
+  margin: -4px 0 12px;
+}
+</style>
+{% endblock %}
+
+
+{% block content %}
+<div class="section section-standard" id="users">
+  <div class="section-inner">
+    <div class="container">
+      <div class="section-header" data-100p-top="transform[swing]:translateY(-25px);opacity[swing]:0" data-75p-top="transform[swing]:translateY(0);opacity[swing]:1">
+        <h3>积分榜</h3>
+        <div class="divider">//</div>
+      </div>
+
+      {% if errors %}
+      <div id="errors" class="row">
+        {% for error in errors %}
+        <div class="col-md-12"><h1 class="text-center">{{ error }}</h1></div>
+        {% endfor %}
+      </div>
+      {% else %}
+
+      {% if score_frozen %}
+      <p class="matrix-tip">积分榜已冻结</p>
+      {% endif %}
+
+      <div class="matrix-wrap matrix dragscroll">
+        <table id="scoreboard" class="table table-striped">
+          <thead>
+            <tr>
+              <th class="meta rank">名次</th>
+              <th class="meta">队伍</th>
+              <th class="meta">单位</th>
+              <th class="meta score-col">分数</th>
+              {% for chal in challenges %}
+              <th class="chal" title="{{ chal.category }} · {{ chal.name }} · {{ chal.value }} 分">
+                <span class="chal-cat">{{ chal.category }}</span>
+                <span class="chal-pts">{{ chal.value }}</span>
+              </th>
+              {% endfor %}
+            </tr>
+          </thead>
+          <tbody>
+            {% for team in teams %}
+            <tr>
+              <td>{{ loop.index }}</td>
+              <td class="team-name"><a href="{{ request.script_root }}/teams/{{ team.teamid }}">{{ team.name }}</a></td>
+              <td class="aff">{{ team.affiliation or '—' }}</td>
+              <td class="pts">{{ team.score }}</td>
+              {% for chal in challenges %}
+              <td class="mark">
+                {% if chal.id in team.solves %}✔{% else %}·{% endif %}
+              </td>
+              {% endfor %}
+            </tr>
+            {% else %}
+            <tr>
+              <td colspan="{{ 4 + (challenges|length) }}" style="text-align:center;color:var(--t2);padding:28px !important;">
+                暂无排名数据
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>var challenges = {{ challenges | tojson }};</script>
+<script src="{{ request.script_root }}/matrix/static/dragscroll.js"></script>
+<script src="{{ request.script_root }}/matrix/static/scoreboard-matrix.js?v=80"></script>
+{% endblock %}
