@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-ctfd-perf  —  H1ve/CTFd 性能模块（可插拔：删本目录即回滚）
+ctfd-perf  —  VantageCTF 性能模块（可插拔：删本目录即回滚）
 
 - gzip/brotli 压缩静态与文本响应（gunicorn 直出默认无压缩）
 - 静态资源长缓存 + immutable（带 ?v= 指纹的）

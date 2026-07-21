@@ -1,13 +1,18 @@
 
 # -*- coding: utf-8 -*-
 """Seed Chinese demo challenges + ensure admin theme/config."""
+import os
 import sys
-sys.path.insert(0, "/opt/H1ve")
+sys.path.insert(0, "/opt/VantageCTF")
 
 from CTFd import create_app
 from CTFd.models import db, Challenges, Flags, Tags, Users, Configs
 from CTFd.utils import set_config, get_config
 from datetime import datetime
+
+# 默认占位密码——仅演示用。正式部署请用环境变量覆盖：
+#   ADMIN_PASSWORD
+ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "Admin@CHANGE_ME")
 
 app = create_app()
 
@@ -16,7 +21,7 @@ CHALS = [
     "name": "Cookie Monster Secret Recipe",
     "category": "Web",
     "value": 50,
-    "flag": "flag{cookie_monster_demo_h1ve}",
+    "flag": "flag{cookie_monster_demo}",
     "description": """### 方向：Web · 初级
 
 **来源：** picoCTF 2025  
@@ -34,7 +39,7 @@ CHALS = [
 #### Writeup
 - https://github.com/snwau/picoCTF-2025-Writeup/tree/main/Web%20Exploitation/Cookie%20Monster%20Secret%20Recipe
 
-> 本平台演示 flag：`flag{cookie_monster_demo_h1ve}`
+> 本平台演示 flag：`flag{cookie_monster_demo}`
 """
   },
   {
@@ -212,9 +217,9 @@ PNG 隐写常见题：用 `zsteg` / steghide 等工具提取隐藏数据。
 with app.app_context():
     # ensure Chinese-friendly CTF name
     try:
-        set_config("ctf_name", "H1ve 网络安全训练平台")
+        set_config("ctf_name", "VantageCTF 网络安全训练平台")
         set_config("ctf_description", "基于精品题库精选的训练赛（演示）")
-        set_config("theme", "H1ve-theme")
+        set_config("theme", "vantage-theme")
         # open challenges visibility if locked
         set_config("challenge_visibility", "public")
         set_config("score_visibility", "public")
@@ -231,14 +236,14 @@ with app.app_context():
         admin = Users(
             name="admin",
             email="admin@example.com",
-            password="Admin@CHANGE_ME",  # auto-hashed by model validator
+            password=ADMIN_PASSWORD,  # auto-hashed by model validator
             type="admin",
             verified=True,
         )
         db.session.add(admin)
         print("created admin")
     else:
-        admin.password = "Admin@CHANGE_ME"  # auto-hashed by model validator
+        admin.password = ADMIN_PASSWORD  # auto-hashed by model validator
         admin.type = "admin"
         admin.verified = True
         print("reset admin password for user:", admin.name)

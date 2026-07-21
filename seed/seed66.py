@@ -1,10 +1,16 @@
 
 # -*- coding: utf-8 -*-
+import os
 import sys
-sys.path.insert(0, "/opt/H1ve")
+sys.path.insert(0, "/opt/VantageCTF")
 from CTFd import create_app
 from CTFd.models import db, Challenges, Flags, Tags, Users, Solves, Fails, Tracking, Unlocks, Hints, Awards, Files
 from CTFd.utils import set_config
+
+# 默认占位密码——仅演示用。正式部署请用环境变量覆盖：
+#   ADMIN_PASSWORD / PLAYER_PASSWORD
+ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "Admin@CHANGE_ME")
+PLAYER_PASSWORD = os.environ.get("PLAYER_PASSWORD", "Player@CHANGE_ME")
 
 app = create_app()
 
@@ -13,9 +19,9 @@ THEORY = [{'name': '【理论01】Web-SQL 注入常见危害是什么？', 'cate
 ALL = PRACTICAL + THEORY
 
 with app.app_context():
-    set_config("ctf_name", "H1ve 网络安全训练平台")
+    set_config("ctf_name", "VantageCTF 网络安全训练平台")
     set_config("ctf_description", "6道实战 + 60道入门理论 · 中文界面")
-    set_config("theme", "H1ve-theme")
+    set_config("theme", "vantage-theme")
     set_config("challenge_visibility", "public")
     set_config("score_visibility", "public")
     set_config("account_visibility", "public")
@@ -23,10 +29,10 @@ with app.app_context():
 
     admin = Users.query.filter_by(name="admin").first() or Users.query.filter_by(id=1).first()
     if admin is None:
-        admin = Users(name="admin", email="admin@example.com", password="Admin@CHANGE_ME", type="admin", verified=True)
+        admin = Users(name="admin", email="admin@example.com", password=ADMIN_PASSWORD, type="admin", verified=True)
         db.session.add(admin)
     else:
-        admin.password = "Admin@CHANGE_ME"
+        admin.password = ADMIN_PASSWORD
         admin.type = "admin"
         admin.verified = True
     db.session.commit()
@@ -61,5 +67,5 @@ with app.app_context():
             db.session.add(Tags(challenge_id=chal.id, value=t[:80]))
     db.session.commit()
     print("PRACTICAL", len(PRACTICAL), "THEORY", len(THEORY), "TOTAL", Challenges.query.count())
-    print("ADMIN admin / Admin@CHANGE_ME")
+    print("ADMIN admin / " + ADMIN_PASSWORD)
     print("DONE")

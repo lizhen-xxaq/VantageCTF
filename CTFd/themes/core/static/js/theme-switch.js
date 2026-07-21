@@ -1,6 +1,6 @@
 /**
  * CTF · 主题模块
- * localStorage: h1ve-theme = "dark" | "light"
+ * localStorage: vantage-theme = "dark" | "light"
  *
  * 换色动画：
  * - 支持 View Transitions：真实页面圆形扩散 / 收缩（非纯色遮罩）
@@ -11,8 +11,8 @@
 (function (global) {
   "use strict";
 
-  var KEY = "h1ve-theme";
-  var BTN_ID = "h1ve-theme-toggle";
+  var KEY = "vantage-theme";
+  var BTN_ID = "vantage-theme-toggle";
   var BG = { dark: "#0a0e17", light: "#f4f5f7" };
   var DUR = 550;
   var switching = false;
@@ -70,7 +70,7 @@
         new CustomEvent("xuanshu-theme-change", { detail: { theme: theme } })
       );
       global.dispatchEvent(
-        new CustomEvent("h1ve-theme-change", { detail: { theme: theme } })
+        new CustomEvent("vantage-theme-change", { detail: { theme: theme } })
       );
     } catch (e) {}
   }
@@ -222,7 +222,7 @@
     apply: apply,
     key: KEY
   };
-  global.H1veTheme = {
+  global.VantageTheme = {
     current: function () {
       return read() === "light" ? "white" : "black";
     },

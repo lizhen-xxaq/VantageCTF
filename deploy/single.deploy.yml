@@ -1,14 +1,17 @@
-version: '3.5'
+# VantageCTF 单机部署（生产/源码构建版，从 Dockerfile.deploy 源码构建主镜像，不依赖第三方基础镜像）
+# 用法：cd VantageCTF && docker compose -f deploy/single.deploy.yml up -d
+# 注意：SECRET_KEY 必须通过环境变量注入，不要用默认占位值上生产。
+name: vantage
 
 services:
   main:
     build:
       context: ..
       dockerfile: deploy/Dockerfile.deploy
-    image: h1ve-main
+    image: vantage-main
     user: root
     restart: always
-    working_dir: /opt/H1ve
+    working_dir: /opt/VantageCTF
     ports:
       - "8000:4000"
     environment:
@@ -19,11 +22,11 @@ services:
       - LOG_FOLDER=/var/log/CTFd
       - ACCESS_LOG=/var/log/CTFd/access.log
       - ERROR_LOG=/var/log/CTFd/error.log
-      - SECRET_KEY=h1ve-deploy-secret-change-me-2026
+      - SECRET_KEY=${SECRET_KEY:?必须设置 SECRET_KEY 环境变量，例如 export SECRET_KEY=$(openssl rand -hex 32)}
     volumes:
       - .data/CTFd/logs:/var/log/CTFd
       - .data/CTFd/uploads:/var/uploads
-      - /opt/H1ve:/opt/H1ve
+      - /opt/VantageCTF:/opt/VantageCTF
       - /var/run/docker.sock:/var/run/docker.sock
     depends_on:
       - db
@@ -38,9 +41,9 @@ services:
     image: mariadb:10.4
     restart: always
     environment:
-      - MYSQL_ROOT_PASSWORD=ctfd
+      - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD:-ctfd}
       - MYSQL_USER=ctfd
-      - MYSQL_PASSWORD=ctfd
+      - MYSQL_PASSWORD=${MYSQL_PASSWORD:-ctfd}
       - MYSQL_DATABASE=ctfd
     volumes:
       - .data/mysql:/var/lib/mysql
@@ -57,10 +60,12 @@ services:
       internal:
 
   frps:
-    image: d0g3/h1ve-frp
+    build:
+      context: ../frp
+    image: vantage-frp
     restart: always
     volumes:
-      - ./frp:/conf/
+      - ../frp:/conf/
     ports:
       - "80:80"
     entrypoint: ["/app/frps", "-c", "/conf/frps.ini"]
@@ -69,10 +74,12 @@ services:
         ipv4_address: 10.1.0.3
 
   frpc:
-    image: d0g3/h1ve-frp
+    build:
+      context: ../frp
+    image: vantage-frp
     restart: always
     volumes:
-      - ./frp:/conf/
+      - ../frp:/conf/
     expose:
       - "7400"
     entrypoint: ["/app/frpc", "-c", "/conf/frpc.ini"]
@@ -86,13 +93,13 @@ networks:
   internal:
     internal: true
   frp:
-    name: "h1ve_frp"
+    name: "vantage_frp"
     driver: bridge
     ipam:
       config:
         - subnet: 10.1.0.0/16
   frp_containers:
-    name: "h1ve_frp_containers"
+    name: "vantage_frp_containers"
     driver: bridge
     ipam:
       config:

@@ -1,4 +1,7 @@
-version: '3.5'
+# VantageCTF 单机部署（推荐）
+# 用法：cd VantageCTF && docker compose -f deploy/single.yml up -d
+# 数据卷位于 deploy/.data/，平台端口 8000，frps 占用 80。
+name: vantage
 
 services:
 
@@ -7,7 +10,7 @@ services:
       context: ..
       args:
         - WORKDIR=$PWD
-    image: h1ve-main
+    image: vantage-main
     user: root
     restart: always
     ports:
@@ -16,12 +19,12 @@ services:
       - UPLOAD_FOLDER=/var/uploads
       - DATABASE_URL=mysql+pymysql://root:ctfd@db/ctfd
       - REDIS_URL=redis://cache:6379
-      - WORKERS=4   # [optimized] 提升并发（上游默认1，但H1ve老flask-caching+gevent有连接泄漏，多worker+max-requests自愈）
+      - WORKERS=4   # [optimized] 提升并发（上游默认1，但老 flask-caching+gevent 有连接泄漏，多 worker + max-requests 自愈）
       - LOG_FOLDER=/var/log/CTFd
       - ACCESS_LOG=/var/log/CTFd/access.log
       - ERROR_LOG=/var/log/CTFd/error.log
-      - MAX_REQUESTS=1000        # [optimized] 每 worker 处理1000请求后自动重启，回收泄漏的 redis 连接/FD，根治整站500
-      - MAX_REQUESTS_JITTER=250   # 抖动，避免4个worker同时重启造成瞬间无服务
+      - MAX_REQUESTS=1000        # [optimized] 每 worker 处理 1000 请求后自动重启，回收泄漏的 redis 连接/FD，根治整站 500
+      - MAX_REQUESTS_JITTER=250   # 抖动，避免 4 个 worker 同时重启造成瞬间无服务
     volumes:
       - .data/CTFd/logs:/var/log/CTFd
       - .data/CTFd/uploads:/var/uploads
@@ -30,7 +33,7 @@ services:
     ulimits:
       nofile:
         soft: 65535
-        hard: 65535   # [optimized] 容器默认1024太低，redis连接泄漏时 FD 打满 EMFILE
+        hard: 65535   # [optimized] 容器默认 1024 太低，redis 连接泄漏时 FD 打满 EMFILE
     depends_on:
       - db
     networks:
@@ -68,12 +71,12 @@ services:
        internal:
 
   frps:
-    image: d0g3/h1ve-frp
-    # you can build image by yourself if you want.
-    # build: ./frp
+    build:
+      context: ../frp
+    image: vantage-frp
     restart: always
     volumes:
-      - ./frp:/conf/
+      - ../frp:/conf/
     ports:
       - 80:80
     entrypoint:
@@ -85,12 +88,12 @@ services:
         ipv4_address: 10.1.0.3
 
   frpc:
-    image: d0g3/h1ve-frp
-    # you can build image by yourself if you want.
-    # build: ./frp
+    build:
+      context: ../frp
+    image: vantage-frp
     restart: always
     volumes:
-      - ./frp:/conf/
+      - ../frp:/conf/
     expose:
       - 7400
     entrypoint:
@@ -107,13 +110,13 @@ networks:
     internal:
         internal: true
     frp:
-      name: "h1ve_frp"
+      name: "vantage_frp"
       driver: bridge
       ipam:
         config:
           - subnet: 10.1.0.0/16
     frp_containers:
-        name: "h1ve_frp_containers"
+        name: "vantage_frp_containers"
         driver: bridge
         ipam:
           config:

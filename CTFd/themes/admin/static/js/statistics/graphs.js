@@ -4,9 +4,9 @@ function plotTheme() {
     document.documentElement.getAttribute("data-theme") ||
     document.documentElement.getAttribute("data-bw") ||
     (document.body && document.body.getAttribute("data-theme")) ||
-    localStorage.getItem("h1ve-theme") ||
+    localStorage.getItem("vantage-theme") ||
     "dark";
-  var ls = localStorage.getItem("h1ve-theme") || "";
+  var ls = localStorage.getItem("vantage-theme") || "";
   var light =
     raw === "white" ||
     raw === "light" ||
@@ -304,7 +304,7 @@ function update() {
 function bindThemeRedraw() {
   // 主题切换后整图重绘
   document.addEventListener("click", function(e) {
-    if (e.target && (e.target.id === "h1ve-theme-toggle" || e.target.closest("#h1ve-theme-toggle"))) {
+    if (e.target && (e.target.id === "vantage-theme-toggle" || e.target.closest("#vantage-theme-toggle"))) {
       setTimeout(update, 120);
       setTimeout(update, 400);
     }

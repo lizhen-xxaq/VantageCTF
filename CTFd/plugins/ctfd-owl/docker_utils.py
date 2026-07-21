@@ -150,7 +150,7 @@ class DockerUtils:
             name = "User{}_{}".format(user_id, dirname)
             dname = os.path.join(basedir, "source", "run", name)
             cname = "user{}_{}_service_1".format(user_id, dirname)
-            image = "h1ve-owl-{}".format(dirname)
+            image = "vantage-owl-{}".format(dirname)
             redirect_port = int(challenge.redirect_port or 80)
             access_ip = configs.get("frp_direct_ip_address") or "127.0.0.1"
 
@@ -175,7 +175,7 @@ class DockerUtils:
                 f.write(flag + "\n")
 
             # 网络
-            net_name = "h1ve_frp_containers"
+            net_name = "vantage_frp_containers"
             try:
                 client.networks.get(net_name)
             except Exception:

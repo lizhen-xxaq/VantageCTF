@@ -1,8 +1,8 @@
 
 # -*- coding: utf-8 -*-
 import sys, os
-sys.path.insert(0, "/opt/H1ve")
-os.chdir("/opt/H1ve")
+sys.path.insert(0, "/opt/VantageCTF")
+os.chdir("/opt/VantageCTF")
 
 from CTFd import create_app
 app = create_app()
@@ -13,8 +13,8 @@ with app.app_context():
     import importlib
     # CTFd loads plugins from folder name with hyphen awkwardly
     import importlib.util
-    models_path = "/opt/H1ve/CTFd/plugins/ctfd-owl/models.py"
-    db_path = "/opt/H1ve/CTFd/plugins/ctfd-owl/db_utils.py"
+    models_path = "/opt/VantageCTF/CTFd/plugins/ctfd-owl/models.py"
+    db_path = "/opt/VantageCTF/CTFd/plugins/ctfd-owl/db_utils.py"
 
     # Use SQLAlchemy tables already registered by plugin load
     from CTFd.models import db as _db
@@ -35,13 +35,13 @@ with app.app_context():
         # inject package path for relative imports
         sys.modules["ctfd_owl_models"] = mod
         # patch: models imports from .extensions
-        sys.path.insert(0, "/opt/H1ve/CTFd/plugins/ctfd-owl")
+        sys.path.insert(0, "/opt/VantageCTF/CTFd/plugins/ctfd-owl")
         # create fake package
         pkg = types.ModuleType("ctfd_owl_pkg")
-        pkg.__path__ = ["/opt/H1ve/CTFd/plugins/ctfd-owl"]
+        pkg.__path__ = ["/opt/VantageCTF/CTFd/plugins/ctfd-owl"]
         sys.modules["ctfd_owl_pkg"] = pkg
         # load extensions
-        ext_spec = importlib.util.spec_from_file_location("ctfd_owl_pkg.extensions", "/opt/H1ve/CTFd/plugins/ctfd-owl/extensions.py")
+        ext_spec = importlib.util.spec_from_file_location("ctfd_owl_pkg.extensions", "/opt/VantageCTF/CTFd/plugins/ctfd-owl/extensions.py")
         ext = importlib.util.module_from_spec(ext_spec)
         sys.modules["ctfd_owl_pkg.extensions"] = ext
         ext_spec.loader.exec_module(ext)

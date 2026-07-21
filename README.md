@@ -17,7 +17,7 @@
 
 VantageCTF 是一套自托管 CTF 竞赛与训练平台，在 [CTFd](https://github.com/CTFd/CTFd) 之上做的大量改造与加固：解题赛 + 攻防对抗（AWD）双模式、纯中文界面、内置理论题答题、矩阵记分板，以及一块**把解题轨迹在 3D 地球上实时打点可视化的态势大屏**。
 
-> 本项目是在开源 CTFd 框架基础上深度改造而来，感谢上游项目。
+> 本项目在开源 CTFd 框架基础上深度改造而来，感谢上游项目。
 
 ![解题态势大屏 · 3D 地球](./docs/img/dashboard.png)
 
@@ -45,7 +45,16 @@ VantageCTF 是一套自托管 CTF 竞赛与训练平台，在 [CTFd](https://git
 
 ![态势大屏](./docs/img/dashboard.png)
 
+## ⚠️ 安全与适用范围（务必读）
+
+- 本平台依赖栈**较老**（CTFd 2.x、Flask 1.0、Werkzeug 0.15、Python 3.7），存在已知 CVE。**仅限内网训练/教学/校内赛使用，切勿公网裸跑。** 如需公网暴露，请前置 WAF、升级依赖或改用 CTFd 3.x。
+- 题目容器与 frp 容器以**特权/挂载 docker.sock** 方式运行，这是 owl/glowworm 编排题目所必需，但意味着**部署主机上的 Docker 等价于 root 权限**，请勿与其他不可信服务混部。
+- seed 脚本默认密码为占位值（`Admin@CHANGE_ME` / `Player@CHANGE_ME`），**正式部署务必通过环境变量 `ADMIN_PASSWORD` / `PLAYER_PASSWORD` 覆盖**，并改数据库 root 密码与 `SECRET_KEY`。
+- 详细安全说明见 [SECURITY.md](./SECURITY.md)。
+
 ## 快速开始
+
+需要：Docker + Docker Compose v2。
 
 ```bash
 git clone https://github.com/lizhen-xxaq/VantageCTF.git
@@ -55,14 +64,21 @@ cd VantageCTF
 ### 单机模式（推荐）
 
 ```bash
-docker-compose -f deploy/single.yml up
+docker compose -f deploy/single.yml up -d
 ```
 
-### Nginx 模式
+平台访问 `http://<host>:8000`，frps 占用 80。
+
+### 源码构建模式（不依赖第三方预构建基础镜像）
+
+主镜像从 `python:3.7-alpine` 源码构建，`SECRET_KEY` 必须环境变量注入：
 
 ```bash
-docker-compose -f deploy/single-nginx.yml up
+export SECRET_KEY="$(openssl rand -hex 32)"
+docker compose -f deploy/single.deploy.yml up -d
 ```
+
+> 两种模式都会本地构建 frp 镜像（`deploy/../frp/Dockerfile`），不再依赖任何第三方预构建镜像。
 
 ## 内置插件
 
@@ -79,17 +95,18 @@ docker-compose -f deploy/single-nginx.yml up
 
 ```
 VantageCTF/
-├── CTFd/              # 应用主体（在 CTFd 框架上改造）
-├── deploy/            # docker-compose 编排与部署镜像
-│   ├── single.yml     # 单机模式
-│   ├── single-nginx.yml
-│   ├── single.deploy.yml
-│   └── Dockerfile.deploy
-├── frp/               # frp 内网穿透拓扑
-├── seed/              # 演示数据填充脚本
-├── scripts/           # 辅助脚本
-├── docs/              # 文档与截图
-└── nginx/             # nginx 配置
+├── CTFd/                       # 应用主体（在 CTFd 框架上改造）
+│   └── themes/vantage-theme/   # 中文主题 + 3D 地球态势大屏
+├── deploy/                     # docker compose 编排与部署镜像
+│   ├── single.yml              # 单机模式（推荐）
+│   ├── single.deploy.yml       # 源码构建模式
+│   └── Dockerfile.deploy        # 源码构建用 Dockerfile
+├── Dockerfile                  # 主镜像源码构建
+├── frp/                        # frp 内网穿透（本地构建）
+├── seed/                        # 演示数据填充脚本
+├── scripts/                    # 辅助脚本
+├── docs/                       # 文档与截图
+└── migrations/                 # 数据库迁移
 ```
 
 ## 数据填充（seed）
@@ -106,7 +123,11 @@ seed/
 └── clean_seed.py      # 清空演示数据
 ```
 
-> 注：seed 脚本里的账号密码（`Admin@CHANGE_ME` / `Player@CHANGE_ME` 等）是**占位默认值**，正式部署请务必改成自己的强密码。
+seed 脚本默认密码是**占位值**，正式部署请用环境变量覆盖：
+
+```bash
+ADMIN_PASSWORD='你的强密码' PLAYER_PASSWORD='你的强密码' python seed/seed66.py
+```
 
 ## 项目愿景
 

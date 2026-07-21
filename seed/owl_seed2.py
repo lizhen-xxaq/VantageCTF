@@ -1,8 +1,8 @@
 
 # -*- coding: utf-8 -*-
 import sys, os, pkgutil
-sys.path.insert(0, "/opt/H1ve")
-os.chdir("/opt/H1ve")
+sys.path.insert(0, "/opt/VantageCTF")
+os.chdir("/opt/VantageCTF")
 from CTFd import create_app
 app = create_app()
 with app.app_context():
@@ -31,7 +31,7 @@ with app.app_context():
     if DynamicCheckChallenge is None:
         # load package by path
         import importlib.util, types
-        plugin_dir = "/opt/H1ve/CTFd/plugins/ctfd-owl"
+        plugin_dir = "/opt/VantageCTF/CTFd/plugins/ctfd-owl"
         # Register as CTFd.plugins.ctfd_owl fake
         # Use sqlalchemy table reflection
         from sqlalchemy import text
@@ -53,7 +53,7 @@ with app.app_context():
             db.session.execute(text(
                 "INSERT INTO owl_configs (`key`, value) VALUES (:k,:v) ON DUPLICATE KEY UPDATE value=:v"
             ), {"k":k,"v":v})
-        # MySQL/MariaDB syntax for H1ve
+        # MySQL/MariaDB syntax
         db.session.commit()
         # check tables
         rows = db.session.execute(text("SHOW TABLES")).fetchall()

@@ -3,7 +3,7 @@
  * data-theme = dark | light
  * 放在 yellow.css 之后
  *
- * 字体 = H1ve 原版（base.css / yellow.css / gfonts.css）：
+ * 字体 = 原版（base.css / yellow.css / gfonts.css）：
  * - 正文：Lato / LatoOffline
  * - 标题：Orbitron
  * - 中文：无字形时回落到系统黑体（不抢在 Lato/Orbitron 前面）
@@ -36,7 +36,7 @@ html[data-theme="dark"] {
   --fs-nav: 16px;
   --fs-title: 1.85rem;
   --fs-cat: 1.45rem;
-  /* H1ve 原版 */
+  /* 原版 */
   --font-ui: "Lato", "LatoOffline", "Helvetica Neue", Helvetica, Arial,
     "PingFang SC", "Microsoft YaHei", sans-serif;
   --font-display: "Orbitron", "Lato", "LatoOffline", "Helvetica Neue",
@@ -78,25 +78,25 @@ html[data-theme="light"] {
 }
 
 :root, html[data-theme="dark"], html[data-theme="light"] {
-  --h1ve-bg: var(--bg);
-  --h1ve-bg2: var(--card);
-  --h1ve-panel: var(--card2);
-  --h1ve-text: var(--t1);
-  --h1ve-muted: var(--t2);
-  --h1ve-accent: var(--t1);
-  --h1ve-link: var(--t1);
-  --h1ve-nav: var(--bg);
-  --h1ve-border: var(--line);
-  --h1ve-success: var(--green);
-  --h1ve-danger: var(--red);
-  --h1ve-btn: var(--t1);
-  --h1ve-btn-text: var(--bg);
-  --h1ve-blue: var(--blue);
+  --vantage-bg: var(--bg);
+  --vantage-bg2: var(--card);
+  --vantage-panel: var(--card2);
+  --vantage-text: var(--t1);
+  --vantage-muted: var(--t2);
+  --vantage-accent: var(--t1);
+  --vantage-link: var(--t1);
+  --vantage-nav: var(--bg);
+  --vantage-border: var(--line);
+  --vantage-success: var(--green);
+  --vantage-danger: var(--red);
+  --vantage-btn: var(--t1);
+  --vantage-btn-text: var(--bg);
+  --vantage-blue: var(--blue);
 }
 html[data-theme="light"] {
-  --h1ve-nav: var(--card);
-  --h1ve-btn: #1d2330;
-  --h1ve-btn-text: #fff;
+  --vantage-nav: var(--card);
+  --vantage-btn: #1d2330;
+  --vantage-btn-text: #fff;
 }
 
 /*
@@ -117,7 +117,7 @@ html, body, body.skrollr {
   color: var(--t1) !important;
   font-size: var(--fs) !important;
   line-height: 1.65 !important;
-  /* H1ve 原版正文：Lato */
+  /* 原版正文：Lato */
   font-family: var(--font-ui) !important;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -139,7 +139,7 @@ p, span, a, li, label, td, th, button, input, select, textarea,
   font-family: var(--font-ui) !important;
 }
 
-/* 大标题 / CTF 品牌：Orbitron（H1ve yellow.css 原版） */
+/* 大标题 / CTF 品牌：Orbitron（原版 yellow.css 原版） */
 .section-header h1,
 .section-header h2,
 .section-header h3,
@@ -279,7 +279,7 @@ html .navbar-inverse .brand:after, html .brand:after {
 }
 
 /* 主题钮 */
-#h1ve-theme-toggle, button#h1ve-theme-toggle {
+#vantage-theme-toggle, button#vantage-theme-toggle {
   width: 38px !important;
   height: 38px !important;
   min-width: 38px !important;
@@ -298,15 +298,15 @@ html .navbar-inverse .brand:after, html .brand:after {
   -webkit-tap-highlight-color: transparent !important;
   box-shadow: none !important;
 }
-#h1ve-theme-toggle:hover { border-color: var(--blue) !important; color: var(--blue) !important; }
-#h1ve-theme-toggle:focus,
-#h1ve-theme-toggle:focus-visible,
-#h1ve-theme-toggle:active {
+#vantage-theme-toggle:hover { border-color: var(--blue) !important; color: var(--blue) !important; }
+#vantage-theme-toggle:focus,
+#vantage-theme-toggle:focus-visible,
+#vantage-theme-toggle:active {
   outline: none !important;
   border-color: var(--blue) !important;
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--blue) 35%, transparent) !important;
 }
-.navbar-nav.nav-right > li.h1ve-theme-li {
+.navbar-nav.nav-right > li.vantage-theme-li {
   margin-left: auto !important;
   order: 999;
   list-style: none;
@@ -348,7 +348,7 @@ html[data-theme="light"] .jumbotron {
 }
 
 /*
- * 关掉 H1ve 原版 section 装饰框：
+ * 关掉 原版 section 装饰框：
  * yellow.css 里 .section-inner:before 有 3px 描边 + 半透明底，
  * 浅色主题下会变成整页「黑框」，点击主题切换时更明显。
  */
@@ -441,9 +441,9 @@ html[data-theme="dark"]:not(.theme-switching) .btn-dark.challenge-button:hover {
 
 .btn, .btn-md { font-size: 15px !important; padding: 9px 16px !important; }
 .btn-primary {
-  background: var(--h1ve-btn) !important;
-  border-color: var(--h1ve-btn) !important;
-  color: var(--h1ve-btn-text) !important;
+  background: var(--vantage-btn) !important;
+  border-color: var(--vantage-btn) !important;
+  color: var(--vantage-btn-text) !important;
 }
 .btn-dark, .btn-secondary, .btn-default {
   background: var(--card2) !important;
@@ -902,7 +902,7 @@ html[data-theme="light"] #scoreboard.table-striped tbody tr:nth-of-type(odd) td 
   background: #f7f9fc !important;
 }
 
-/* ===== 字体：H1ve 原版 Lato + Orbitron（v160）===== */
+/* ===== 字体：原版 Lato + Orbitron（v160）===== */
 html body {
   font-family: var(--font-ui) !important;
 }
@@ -958,7 +958,7 @@ html:not(.theme-switching) .pagination > li > span,
 html:not(.theme-switching) .dropdown-item,
 html:not(.theme-switching) .navbar-nav > li > a,
 html:not(.theme-switching) .navbar-nav .nav-link,
-html:not(.theme-switching) #h1ve-theme-toggle,
+html:not(.theme-switching) #vantage-theme-toggle,
 html:not(.theme-switching) .form-control,
 html:not(.theme-switching) .modal-content,
 html:not(.theme-switching) .stat-chart,
@@ -1083,7 +1083,7 @@ html:not(.theme-switching) .form-control:focus {
 }
 
 /* —— 主题钮 / 品牌 —— */
-html:not(.theme-switching) #h1ve-theme-toggle:hover {
+html:not(.theme-switching) #vantage-theme-toggle:hover {
   transform: translateY(-2px) scale(1.06) !important;
   box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25) !important;
   border-color: var(--blue) !important;

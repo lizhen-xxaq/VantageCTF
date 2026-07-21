@@ -2,7 +2,7 @@ version: '2'
 services:
   service:
     build: .
-    image: h1ve-viewsource
+    image: vantage-viewsource
     ports:
       - 9999:80
     volumes:
@@ -14,4 +14,4 @@ services:
 networks:
   net:
     external:
-      name: h1ve_frp_containers
+      name: vantage_frp_containers

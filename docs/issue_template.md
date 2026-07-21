@@ -1,16 +1,15 @@
-<!-- 
-为了方便我们能更好的复现和修复BUG，请遵从下面的规范描述您的问题
-In order to help us recurrence and fix bugs, please follow issue-rules as follow
+<!--
+为了方便我们更好地复现和修复 BUG，请遵从下面的规范描述您的问题
 -->
 
 ### New Issue Checklist (自检清单)
 
-- [ ] Updated H1ve to the latest version (是否更新到最新版本)
-- [ ] I have read the [README](https://github.com/D0g3-Lab/H1ve/blob/master/README.md)
-- [ ] I searched for [existing GitHub issues](https://github.com/D0g3-Lab/H1ve/issues)
+- [ ] 已拉取 VantageCTF 最新代码
+- [ ] 我已阅读 [README](https://github.com/lizhen-xxaq/VantageCTF/blob/main/README.md)
+- [ ] 我已搜索过已有的 [GitHub Issues](https://github.com/lizhen-xxaq/VantageCTF/issues)
 
 ### Issue Description (问题描述)
-<!-- Please include what's happening, expected behavior, and any relevant code samples -->
+<!-- 请说明发生了什么、预期行为，以及相关代码/日志片段 -->
 
 ### Version & Environment (系统/环境版本)
 + Docker Version

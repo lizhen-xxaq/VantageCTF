@@ -1,8 +1,8 @@
 
 # -*- coding: utf-8 -*-
 import sys, os
-sys.path.insert(0, "/opt/H1ve")
-os.chdir("/opt/H1ve")
+sys.path.insert(0, "/opt/VantageCTF")
+os.chdir("/opt/VantageCTF")
 from CTFd import create_app
 from sqlalchemy import text
 app = create_app()
@@ -49,7 +49,7 @@ with app.app_context():
 4. 回到本题提交 flag
 
 若启动失败：先点销毁/关闭旧实例再重试。  
-理论题已移出平台，见文档《H1ve理论题-入门60道》。
+理论题已移出平台，见文档《理论题-入门60道》。
 """
         db.session.commit()
         print("owl chal", owl.id)

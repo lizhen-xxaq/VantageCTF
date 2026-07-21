@@ -16,10 +16,10 @@ header('Content-Type: text/html; charset=utf-8');
 </head>
 <body>
   <div class="box">
-    <h1>H1ve Owl 动态靶机 Demo</h1>
+    <h1>VantageCTF 动态靶机 Demo</h1>
     <p>简单 Web 题：flag 在页面源码的 HTML 注释中。</p>
     <p>右键「查看网页源代码」或按 F12，找到类似 <code>&lt;!-- flag{...} --&gt;</code> 的内容。</p>
-    <p>回到 H1ve 提交 flag（每个实例不同）。</p>
+    <p>回到平台提交 flag（每个实例不同）。</p>
   </div>
 <?php echo "  <!-- " . htmlspecialchars($flag, ENT_QUOTES, 'UTF-8') . " -->\n"; ?>
 </body>

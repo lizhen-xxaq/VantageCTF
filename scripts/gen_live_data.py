@@ -2,14 +2,14 @@
 # -*- coding: utf-8 -*-
 """
 生成 CTF 大屏 live-data.json。
-优化版：pymysql 直连 h1ve-db-1（~6ms），替代旧的 10 次 `docker exec mysql`
+优化版：pymysql 直连 vantage-db-1（~6ms），替代旧的 10 次 `docker exec mysql`
 （每次 ~100ms，合计 ~1s/分钟）。连接失败则回退老路径，保证不中断。
 输出结构与旧版完全一致。
 """
 import json, subprocess, datetime, warnings
 warnings.filterwarnings("ignore")
 
-OUT = "/opt/H1ve/CTFd/themes/H1ve-theme/static/live-data.json"
+OUT = "/opt/VantageCTF/CTFd/themes/vantage-theme/static/live-data.json"
 
 # ---------- 两条数据通道：直连(首选) / docker exec(兜底) ----------
 class PyMysql:
@@ -60,7 +60,7 @@ class ExecMysql:
 def get_conn():
     try:
         import pymysql
-        c = pymysql.connect(host="h1ve-db-1", user="ctfd", password="ctfd",
+        c = pymysql.connect(host="vantage-db-1", user="ctfd", password="ctfd",
                             database="ctfd", port=3306, connect_timeout=4,
                             charset="utf8mb4")
         return PyMysql(c)

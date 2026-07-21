@@ -20,4 +20,4 @@ networks:
     # 配置docker network
     net: 
       external: 
-         name: h1ve_frp_containers
+         name: vantage_frp_containers
