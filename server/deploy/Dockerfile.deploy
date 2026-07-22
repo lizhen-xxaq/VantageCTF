@@ -8,8 +8,8 @@ RUN apk update \
       mysql-client git openssl-dev bash curl \
  && rm -rf /var/cache/apk/* /root/.cache
 
-WORKDIR /opt/VantageCTF
-COPY requirements.txt /opt/VantageCTF/requirements.txt
+WORKDIR /opt/VantageCTF/server
+COPY requirements.txt /opt/VantageCTF/server/requirements.txt
 
 # Install with pins compatible with CTFd 2.x era stack
 RUN pip install --no-cache-dir -i https://pypi.tuna.tsinghua.edu.cn/simple \
@@ -18,21 +18,21 @@ RUN pip install --no-cache-dir -i https://pypi.tuna.tsinghua.edu.cn/simple \
       "Jinja2==2.11.3" "MarkupSafe==1.1.1" "click==7.1.2" \
       "itsdangerous==1.1.0" "Werkzeug==0.15.3" \
  && pip install --no-cache-dir -i https://pypi.tuna.tsinghua.edu.cn/simple \
-      -r /opt/VantageCTF/requirements.txt \
+      -r /opt/VantageCTF/server/requirements.txt \
  && pip install --no-cache-dir -i https://pypi.tuna.tsinghua.edu.cn/simple \
       --force-reinstall "greenlet==0.4.15" "gevent==1.4.0" \
       "Jinja2==2.11.3" "MarkupSafe==1.1.1" "click==7.1.2"
 
-COPY . /opt/VantageCTF
+COPY . /opt/VantageCTF/server
 RUN for d in CTFd/plugins/*; do \
       if [ -f "$d/requirements.txt" ]; then \
         pip install --no-cache-dir -i https://pypi.tuna.tsinghua.edu.cn/simple -r "$d/requirements.txt" || true; \
       fi; \
     done \
- && chmod +x /opt/VantageCTF/docker-entrypoint.sh \
- && sed -i 's/\r$//' /opt/VantageCTF/docker-entrypoint.sh /opt/VantageCTF/manage.py || true \
- && sed -i '1s|.*|#!/bin/bash|' /opt/VantageCTF/docker-entrypoint.sh || true
+ && chmod +x /opt/VantageCTF/server/docker-entrypoint.sh \
+ && sed -i 's/\r$//' /opt/VantageCTF/server/docker-entrypoint.sh /opt/VantageCTF/server/manage.py || true \
+ && sed -i '1s|.*|#!/bin/bash|' /opt/VantageCTF/server/docker-entrypoint.sh || true
 
 EXPOSE 4000
-WORKDIR /opt/VantageCTF
-ENTRYPOINT ["/bin/bash", "/opt/VantageCTF/docker-entrypoint.sh"]
+WORKDIR /opt/VantageCTF/server
+ENTRYPOINT ["/bin/bash", "/opt/VantageCTF/server/docker-entrypoint.sh"]

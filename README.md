@@ -61,9 +61,12 @@ git clone https://github.com/lizhen-xxaq/VantageCTF.git
 cd VantageCTF
 ```
 
+所有可部署的东西都在 [`server/`](./server) 子目录里（自包含，即 build context），根目录只放文档与仓库级元信息。
+
 ### 单机模式（推荐）
 
 ```bash
+cd server
 docker compose -f deploy/single.yml up -d
 ```
 
@@ -74,11 +77,14 @@ docker compose -f deploy/single.yml up -d
 主镜像从 `python:3.7-alpine` 源码构建，`SECRET_KEY` 必须环境变量注入：
 
 ```bash
+cd server
 export SECRET_KEY="$(openssl rand -hex 32)"
 docker compose -f deploy/single.deploy.yml up -d
 ```
 
-> 两种模式都会本地构建 frp 镜像（`deploy/../frp/Dockerfile`），不再依赖任何第三方预构建镜像。
+> 两种模式都会本地构建 frp 镜像（`deploy/../frp/Dockerfile`，即 `server/frp/Dockerfile`），不再依赖任何第三方预构建镜像。
+>
+> 源码构建模式（`single.deploy.yml` + `Dockerfile.deploy`）内部固定应用路径为 `/opt/VantageCTF/server`，请确保仓库 `server/` 部署在宿主机 `/opt/VantageCTF/server` 下（与 owl/glowworm 通过 `docker.sock` 编排题目容器时的宿主机路径一致）。单机模式（`single.yml`）用 `$PWD` 自适应，无此约束。
 
 ## 内置插件
 
@@ -95,26 +101,34 @@ docker compose -f deploy/single.deploy.yml up -d
 
 ```
 VantageCTF/
-├── CTFd/                       # 应用主体（在 CTFd 框架上改造）
-│   └── themes/vantage-theme/   # 中文主题 + 3D 地球态势大屏
-├── deploy/                     # docker compose 编排与部署镜像
-│   ├── single.yml              # 单机模式（推荐）
-│   ├── single.deploy.yml       # 源码构建模式
-│   └── Dockerfile.deploy        # 源码构建用 Dockerfile
-├── Dockerfile                  # 主镜像源码构建
-├── frp/                        # frp 内网穿透（本地构建）
-├── seed/                        # 演示数据填充脚本
-├── scripts/                    # 辅助脚本
+├── server/                     # 一切可部署的东西（自包含，即 build context）
+│   ├── CTFd/                       # 应用主体（在 CTFd 框架上改造）
+│   │   └── themes/vantage-theme/   # 中文主题 + 3D 地球态势大屏
+│   ├── deploy/                     # docker compose 编排与部署镜像
+│   │   ├── single.yml              # 单机模式（推荐，$PWD 自适应）
+│   │   ├── single.deploy.yml       # 源码构建模式（固定 /opt/VantageCTF/server）
+│   │   └── Dockerfile.deploy        # 源码构建用 Dockerfile
+│   ├── frp/                        # frp 内网穿透（本地构建）
+│   ├── migrations/                 # 数据库迁移
+│   ├── seed/                        # 演示数据填充脚本
+│   ├── scripts/                    # gen_live_data.py（态势大屏运行时数据生成）
+│   ├── Dockerfile                  # 主镜像源码构建
+│   ├── docker-entrypoint.sh
+│   ├── requirements.txt
+│   └── serve.py  manage.py  wsgi.py  export.py  import.py
 ├── docs/                       # 文档与截图
-└── migrations/                 # 数据库迁移
+├── scripts/                    # install_docker.sh（部署主机环境准备）
+├── Makefile                    # 顶层薄壳，转发到 server/Makefile
+├── README.md  LICENSE  SECURITY.md
+└── .gitignore  .gitattributes
 ```
 
 ## 数据填充（seed）
 
-演示数据填充脚本已归集到 [`seed/`](./seed)，用于初始化演示题目、用户与理论题数据：
+演示数据填充脚本已归集到 [`server/seed/`](./server/seed)，用于初始化演示题目、用户与理论题数据：
 
 ```
-seed/
+server/seed/
 ├── seed66.py         # 演示题目 + admin/player 账号
 ├── seed_chals.py
 ├── owl_seed.py
@@ -126,6 +140,7 @@ seed/
 seed 脚本默认密码是**占位值**，正式部署请用环境变量覆盖：
 
 ```bash
+cd server
 ADMIN_PASSWORD='你的强密码' PLAYER_PASSWORD='你的强密码' python seed/seed66.py
 ```
 

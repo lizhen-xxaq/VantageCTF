@@ -3,7 +3,7 @@
 """Seed Chinese demo challenges + ensure admin theme/config."""
 import os
 import sys
-sys.path.insert(0, "/opt/VantageCTF")
+sys.path.insert(0, "/opt/VantageCTF/server")
 
 from CTFd import create_app
 from CTFd.models import db, Challenges, Flags, Tags, Users, Configs

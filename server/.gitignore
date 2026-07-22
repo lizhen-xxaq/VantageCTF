@@ -1,0 +1,9 @@
+# Runtime data & secrets（仅 server/ 子模块运行时产物）
+.data/
+.ctfd_secret_key
+CTFd/uploads/
+CTFd/logs/
+backups/
+
+# live 态势大屏运行时产物
+CTFd/themes/vantage-theme/static/live-data.json
