@@ -60,7 +60,7 @@ with app.app_context():
     confs = {
         "docker_flag_prefix": "flag",
         "docker_api_url": "unix://var/run/docker.sock",
-        "docker_max_container_count": "20",
+        "docker_max_container_count": "auto",
         "docker_max_renew_count": "5",
         "docker_timeout": "3600",
         "frp_http_domain_suffix": "",

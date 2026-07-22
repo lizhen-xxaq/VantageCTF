@@ -183,10 +183,14 @@ def load(app):
                 ControlUtil.check_challenge(challenge_id, user_id)
                 configs = DBUtils.get_all_configs()
                 current_count = DBUtils.get_all_alive_container_count()
-                # print(configs.get("docker_max_container_count"))
-                if configs.get("docker_max_container_count") != "None":
-                    if int(configs.get("docker_max_container_count")) <= int(current_count):
-                        return jsonify({'success': False, 'msg': '实例已满，请稍后再试'})
+                # docker_max_container_count: "auto"/0/空 => 按宿主资源动态算; 否则用设定值
+                raw = configs.get("docker_max_container_count")
+                if raw in (None, "None", "", "auto", "0"):
+                    max_count = DockerUtils.auto_max_container_count(configs)
+                else:
+                    max_count = int(raw)
+                if max_count <= int(current_count):
+                    return jsonify({'success': False, 'msg': '实例已满，请稍后再试'})
 
                 dynamic_docker_challenge = DynamicCheckChallenge.query \
                     .filter(DynamicCheckChallenge.id == challenge_id) \

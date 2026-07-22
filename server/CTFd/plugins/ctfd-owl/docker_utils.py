@@ -103,6 +103,48 @@ class DockerUtils:
         )
 
     @staticmethod
+    def auto_max_container_count(configs):
+        """按宿主资源动态算全站实例上限(替代写死的 docker_max_container_count)。
+
+        取可用内存与 frp 端口池两者的下限:
+          内存线 = (MemAvailable - 预留 2G) / 每实例内存
+          端口线 = frp_direct_port_maximum - frp_direct_port_minimum + 1
+        再设下限 10, 保证小机器也能开。异常回退 30。
+        """
+        import os as _os
+        try:
+            # 每实例内存(bytes)
+            ml = (configs.get("docker_mem_limit") or "256m").strip().lower()
+            unit = ml[-1]
+            num = float(re.sub(r"[^0-9.]", "", ml) or "256")
+            per = int(num * {"k": 1024, "m": 1024**2, "g": 1024**3}.get(unit, 1))
+
+            # 宿主可用内存(容器未限内存时读到的就是宿主值)
+            avail = 0
+            try:
+                with open("/proc/meminfo") as f:
+                    for line in f:
+                        if line.startswith("MemAvailable:"):
+                            avail = int(line.split()[1]) * 1024  # kB -> bytes
+                            break
+            except Exception:
+                avail = 8 * 1024**3  # 拿不到就按 8G 估
+            reserve = 2 * 1024**3  # 给平台/os 留 2G
+            mem_line = max(int((avail - reserve) / per), 0)
+
+            # frp 直连端口池
+            try:
+                pmin = int(configs.get("frp_direct_port_minimum") or 0)
+                pmax = int(configs.get("frp_direct_port_maximum") or 0)
+                port_line = (pmax - pmin + 1) if pmax >= pmin else mem_line
+            except Exception:
+                port_line = mem_line
+
+            return max(min(mem_line, port_line), 10)
+        except Exception:
+            return 30
+
+    @staticmethod
     def _ensure_image(client, image, build_path):
         """有镜像直接用；没有才 build 一次。"""
         try:
