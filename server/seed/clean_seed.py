@@ -1,8 +1,8 @@
 
 # -*- coding: utf-8 -*-
 import sys, os
-sys.path.insert(0, "/opt/VantageCTF")
-os.chdir("/opt/VantageCTF")
+sys.path.insert(0, "/opt/VantageCTF/server")
+os.chdir("/opt/VantageCTF/server")
 from CTFd import create_app
 from sqlalchemy import text
 app = create_app()

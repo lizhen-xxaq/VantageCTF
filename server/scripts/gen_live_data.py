@@ -9,7 +9,7 @@
 import json, subprocess, datetime, warnings
 warnings.filterwarnings("ignore")
 
-OUT = "/opt/VantageCTF/CTFd/themes/vantage-theme/static/live-data.json"
+OUT = "/opt/VantageCTF/server/CTFd/themes/vantage-theme/static/live-data.json"
 
 # ---------- 两条数据通道：直连(首选) / docker exec(兜底) ----------
 class PyMysql:

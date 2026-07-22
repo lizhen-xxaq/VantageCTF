@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 import os
 import sys
-sys.path.insert(0, "/opt/VantageCTF")
+sys.path.insert(0, "/opt/VantageCTF/server")
 from CTFd import create_app
 from CTFd.models import db, Challenges, Flags, Tags, Users, Solves, Fails, Tracking, Unlocks, Hints, Awards, Files
 from CTFd.utils import set_config
