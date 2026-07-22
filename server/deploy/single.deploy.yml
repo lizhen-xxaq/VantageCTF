@@ -18,10 +18,12 @@ services:
       - UPLOAD_FOLDER=/var/uploads
       - DATABASE_URL=mysql+pymysql://root:ctfd@db/ctfd
       - REDIS_URL=redis://cache:6379
-      - WORKERS=1
+      # WORKERS 自适应: 默认取宿主 nproc(见 docker-entrypoint.sh); 需固定则设 WORKERS env
       - LOG_FOLDER=/var/log/CTFd
       - ACCESS_LOG=/var/log/CTFd/access.log
       - ERROR_LOG=/var/log/CTFd/error.log
+      - MAX_REQUESTS=1000        # 自愈: 每 worker 处理 1000 请求后重启, 回收泄漏的 redis 连接/FD
+      - MAX_REQUESTS_JITTER=250  # 抖动, 避免 worker 同时重启
       - SECRET_KEY=${SECRET_KEY:?必须设置 SECRET_KEY 环境变量，例如 export SECRET_KEY=$(openssl rand -hex 32)}
     volumes:
       - .data/CTFd/logs:/var/log/CTFd
@@ -49,7 +51,7 @@ services:
       - .data/mysql:/var/lib/mysql
     networks:
       internal:
-    command: [mysqld, --character-set-server=utf8mb4, --collation-server=utf8mb4_unicode_ci, --wait_timeout=28800, --log-warnings=0]
+    command: [mysqld, --character-set-server=utf8mb4, --collation-server=utf8mb4_unicode_ci, --wait_timeout=28800, --log-warnings=0, --max-connections=200]
 
   cache:
     image: redis:4

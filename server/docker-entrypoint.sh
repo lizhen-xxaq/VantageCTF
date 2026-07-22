@@ -1,7 +1,7 @@
 #!/bin/bash
 set -eo pipefail
 
-WORKERS=${WORKERS:-1}
+WORKERS=${WORKERS:-$(nproc)}  # 自适应宿主 CPU 核数; 仍可被 WORKERS env 覆盖
 WORKER_CLASS=${WORKER_CLASS:-gevent}
 ACCESS_LOG=${ACCESS_LOG:--}
 ERROR_LOG=${ERROR_LOG:--}
