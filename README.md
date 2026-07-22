@@ -28,7 +28,7 @@ VantageCTF 是一套自托管 CTF 竞赛与训练平台，在 [CTFd](https://git
 - **理论题**：内置答题模块，纯前端作答
 - **解题态势 LIVE**：3D 地球实时呈现各选手 → 平台的解题轨迹与正确率
 - **矩阵记分板 / 多插件**：owl、glowworm、theory、matrix-scoreboard、perf
-- **运维加固**：gzip + 静态长缓存、gunicorn 多 worker + max-requests 自愈、高 ulimit，根治整站 500
+- **运维加固**：gzip + 静态长缓存、gunicorn 多 worker（默认自适应宿主 CPU 核数）+ max-requests 自愈、高 ulimit，根治整站 500
 - **中文界面**：全站中文，对国内网安教学/竞赛友好
 
 ## 截图（真机）
